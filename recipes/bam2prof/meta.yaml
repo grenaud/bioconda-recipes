@@ -1,5 +1,5 @@
 {% set name = "bam2prof" %}
-{% set version = "1.1.1" %}
+{% set version = "1.1.2" %}
 # bam2prof compiles against samtools' bedidx.c and its headers, which the samtools
 # package does not install: only those four small objects (libst.a) are built from
 # the samtools release tarball, against the htslib package.
@@ -11,7 +11,7 @@ package:
 
 source:
   - url: https://github.com/grenaud/bam2prof/archive/refs/tags/v{{ version }}.tar.gz
-    sha256: 6a6e74fa6369212ea087eb07c5d23556785bcf3ebf4a216138131b8d954f336a
+    sha256: 15d45566bc0968d9b84f66a75012fc9b872b8a9a8433b35a18824322ae6223e5
   - url: https://github.com/samtools/samtools/releases/download/{{ samtools_version }}/samtools-{{ samtools_version }}.tar.bz2
     sha256: 89b2a440123eeaa400392ce1736e7d60ce9041843027d76819753c5a8246bfdd
     folder: lib/samtools
@@ -40,7 +40,8 @@ requirements:
 test:
   commands:
     # the upstream tests need files from the source tree, so they run in build.sh
-    - bam2prof 2>&1 | grep -q "bam2prof"
+    - bam2prof --version | grep -q "bam2prof {{ version }}"
+    - bam2prof --help | grep -q "deamination profile"
 
 about:
   home: "https://github.com/grenaud/bam2prof"
