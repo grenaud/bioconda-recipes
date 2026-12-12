@@ -1,5 +1,5 @@
 {% set name = "varcode" %}
-{% set version = "12.1.0" %}
+{% set version = "14.7.5" %}
 
 package:
   name: {{ name }}
@@ -7,7 +7,7 @@ package:
 
 source:
   url: https://pypi.org/packages/source/{{ name[0] }}/{{ name }}/{{ name }}-{{ version }}.tar.gz
-  sha256: d278bda53ecaa2bccb9ada49ddbd1284d56f05795276f28b2a6b02f5b1c58413
+  sha256: 7bef7c8b1cfc5238c9cee37901b6f31ac47e2d3a5bf4eea9b8515e2508da6fd0
 
 build:
   number: 0

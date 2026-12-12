@@ -1,11 +1,11 @@
 {% set name = "glycorender" %}
-{% set version = "0.5.8" %}
+{% set version = "0.7.1" %}
 package:
   name: {{ name }}
   version: {{ version }}
 source:
   url: https://pypi.org/packages/source/{{ name[0] }}/{{ name }}/{{ name }}-{{ version }}.tar.gz
-  sha256: 35a72542a67b91053bb11a3fbe9b7c1594d0c6a9f0a809f54f3d7f52e7940522
+  sha256: c43b75dfb64449ab2479c7b56395933b7bcd2ed71f50c4f900b9eb1b12008774
 build:
   number: 0
   noarch: python
